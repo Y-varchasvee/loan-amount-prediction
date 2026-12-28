@@ -1,0 +1,12 @@
+model,method,term,coefficient,kind,reference_category,raw_unit,display_step,effect_per_display_step,interpretation
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",Intercept,42.832727,intercept,,,,42.832727,prediction when all numeric inputs are 0 and categories are at reference
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",TotalIncome,0.006943,numeric,,+1 income unit,"+1,000 income units",6.942552,"change in predicted LoanAmount per +1,000 income units, other inputs fixed"
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",CoapplicantIncomeShare,-3.971115,numeric,,+1.0 share (0 -> 100%),+0.10 share (10 points),-0.397111,"change in predicted LoanAmount per +0.10 share (10 points), other inputs fixed"
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",IncomePerDependentUnit,0.002079,numeric,,+1 income unit per dependency unit,"+1,000 income units per dependency unit",2.07863,"change in predicted LoanAmount per +1,000 income units per dependency unit, other inputs fixed"
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",DependentsNumeric,12.610151,numeric,,+1 dependent (3+ coded as 3),+1 dependent,12.610151,"change in predicted LoanAmount per +1 dependent, other inputs fixed"
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",Loan_Amount_Term,0.117694,numeric,,+1 month,+12 months,1.412332,"change in predicted LoanAmount per +12 months, other inputs fixed"
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",Education_Not Graduate,-15.526031,category,Education = Graduate,category indicator (0/1),vs reference,-15.526031,difference vs reference Education = Graduate
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",Self_Employed_Yes,18.364543,category,Self_Employed = No,category indicator (0/1),vs reference,18.364543,difference vs reference Self_Employed = No
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",Credit_History_1,3.335838,category,Credit_History = 0,category indicator (0/1),vs reference,3.335838,difference vs reference Credit_History = 0
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",Property_Area_Semiurban,-3.544219,category,Property_Area = Rural,category indicator (0/1),vs reference,-3.544219,difference vs reference Property_Area = Rural
+Linear Regression,"OLS coefficient (raw units, unscaled inputs)",Property_Area_Urban,-12.031429,category,Property_Area = Rural,category indicator (0/1),vs reference,-12.031429,difference vs reference Property_Area = Rural
