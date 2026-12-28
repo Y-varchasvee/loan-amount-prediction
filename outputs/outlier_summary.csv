@@ -1,0 +1,5 @@
+column,q1,median,q3,upper_whisker_limit,count_above_upper,count_below_lower,max
+LoanAmount,100.0,128.0,168.0,270.0,39,0,700.0
+ApplicantIncome,2887.25,3806.0,5754.5,10055.38,49,0,81000.0
+CoapplicantIncome,0.0,1221.0,2312.0,5780.0,18,0,41667.0
+TotalIncome,4166.0,5407.0,7541.25,12604.12,48,0,81000.0
