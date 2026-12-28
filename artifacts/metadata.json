@@ -1,0 +1,413 @@
+{
+  "project": "INT234 Project 25 - Loan Amount Prediction (regression)",
+  "trained_at_utc": "2026-12-26T20:55:35Z",
+  "dataset": {
+    "title": "Loan Prediction (Analytics Vidhya practice problem 'Loan Prediction III') - training file",
+    "publisher": "Analytics Vidhya (DataHack practice problem)",
+    "source_url": "https://datahack-prod.s3.amazonaws.com/train_file/train_u6lujuX_CVtuZ9i.csv",
+    "problem_page_url": "https://www.analyticsvidhya.com/datahack/contest/practice-problem-loan-prediction-iii/",
+    "verified_mirror_url": "https://raw.githubusercontent.com/shrikant-temburwar/Loan-Prediction-Dataset/master/train.csv",
+    "original_filename": "train_u6lujuX_CVtuZ9i.csv",
+    "local_file": "data/loan_data.csv",
+    "sha256": "8c2cc67a13279ec746b15f76f14e8503154274ef7f221d2437033b4407c80ca8",
+    "license": "Not stated by the publisher (unclear); file kept local and not redistributed.",
+    "raw_rows": 614,
+    "raw_columns": 13,
+    "column_names": [
+      "Loan_ID",
+      "Gender",
+      "Married",
+      "Dependents",
+      "Education",
+      "Self_Employed",
+      "ApplicantIncome",
+      "CoapplicantIncome",
+      "LoanAmount",
+      "Loan_Amount_Term",
+      "Credit_History",
+      "Property_Area",
+      "Loan_Status"
+    ]
+  },
+  "target": {
+    "column": "LoanAmount",
+    "definition": "Loan amount recorded in the historical application data.",
+    "units": "Dataset units; data dictionary says 'Loan amount in thousands'. Currency not stated.",
+    "income_units": "ApplicantIncome / CoapplicantIncome: units and period not stated in the source."
+  },
+  "cleaning": {
+    "raw_rows": 614,
+    "raw_columns": 13,
+    "values_coerced_to_missing": {
+      "ApplicantIncome": 0,
+      "CoapplicantIncome": 0,
+      "LoanAmount": 0,
+      "Loan_Amount_Term": 0,
+      "Credit_History": 0
+    },
+    "exact_duplicate_rows_removed": 0,
+    "repeated_loan_ids": 0,
+    "rows_removed_missing_target": 22,
+    "rows_removed_nonpositive_target": 0,
+    "usable_rows": 592
+  },
+  "excluded_columns": {
+    "Loan_ID": "Unique identifier; carries no information about the amount.",
+    "Loan_Status": "Approval outcome decided after the application (target leakage).",
+    "Gender": "Sensitive personal attribute; excluded by design for fairness.",
+    "Married": "Sensitive personal attribute; excluded by design for fairness."
+  },
+  "raw_input_columns": [
+    "ApplicantIncome",
+    "CoapplicantIncome",
+    "Dependents",
+    "Education",
+    "Self_Employed",
+    "Credit_History",
+    "Property_Area",
+    "Loan_Amount_Term"
+  ],
+  "engineered_features": {
+    "TotalIncome": "ApplicantIncome + CoapplicantIncome",
+    "CoapplicantIncomeShare": "CoapplicantIncome / TotalIncome (missing if TotalIncome <= 0 or unknown)",
+    "IncomePerDependentUnit": "TotalIncome / (DependentsNumeric + 1); '3+' dependents coded as 3"
+  },
+  "model_features": {
+    "numeric": [
+      "TotalIncome",
+      "CoapplicantIncomeShare",
+      "IncomePerDependentUnit",
+      "DependentsNumeric",
+      "Loan_Amount_Term"
+    ],
+    "categorical": [
+      "Education",
+      "Self_Employed",
+      "Credit_History",
+      "Property_Area"
+    ]
+  },
+  "categories_in_training": {
+    "Dependents": [
+      "0",
+      "1",
+      "2",
+      "3+"
+    ],
+    "Education": [
+      "Graduate",
+      "Not Graduate"
+    ],
+    "Self_Employed": [
+      "No",
+      "Yes"
+    ],
+    "Credit_History": [
+      "0",
+      "1"
+    ],
+    "Property_Area": [
+      "Rural",
+      "Semiurban",
+      "Urban"
+    ]
+  },
+  "loan_terms_in_training_months": [
+    36.0,
+    60.0,
+    84.0,
+    120.0,
+    180.0,
+    240.0,
+    300.0,
+    360.0,
+    480.0
+  ],
+  "input_bounds_training": {
+    "ApplicantIncome": {
+      "min": 150.0,
+      "max": 81000.0,
+      "median": 3846.0
+    },
+    "CoapplicantIncome": {
+      "min": 0.0,
+      "max": 41667.0,
+      "median": 1250.0
+    },
+    "TotalIncome": {
+      "min": 1442.0,
+      "max": 81000.0,
+      "median": 5417.0
+    }
+  },
+  "input_defaults_training": {
+    "ApplicantIncome": 3846.0,
+    "CoapplicantIncome": 1250.0,
+    "Dependents": "0",
+    "Education": "Graduate",
+    "Self_Employed": "No",
+    "Credit_History": "1",
+    "Property_Area": "Semiurban",
+    "Loan_Amount_Term": 360.0
+  },
+  "linear_regression_reference_categories": {
+    "Education": "Graduate",
+    "Self_Employed": "No",
+    "Credit_History": "0",
+    "Property_Area": "Rural"
+  },
+  "split": {
+    "method": "train_test_split (random, no grouping needed: no repeated Loan_IDs)",
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_rows": 473,
+    "test_rows": 119,
+    "train_target_summary": {
+      "mean": 149.3340380549683,
+      "median": 128.0,
+      "std": 90.5540762448019,
+      "max": 700.0
+    },
+    "test_target_summary": {
+      "mean": 134.7983193277311,
+      "median": 128.0,
+      "std": 60.97228876425259,
+      "max": 436.0
+    }
+  },
+  "cross_validation": {
+    "strategy": "KFold(n_splits=5, shuffle=True, random_state=42)",
+    "scoring": {
+      "mae": "neg_mean_absolute_error",
+      "rmse": "neg_root_mean_squared_error",
+      "r2": "r2"
+    },
+    "refit_and_selection_metric": "mean CV MAE (lower is better)",
+    "simplicity_tie_breaker": "prefer simpler model within 1% of best CV MAE",
+    "complexity_order": [
+      "Linear Regression",
+      "Decision Tree",
+      "Random Forest"
+    ]
+  },
+  "grids": {
+    "Decision Tree": {
+      "max_depth": [
+        3,
+        5,
+        8,
+        null
+      ],
+      "min_samples_split": [
+        2,
+        10
+      ],
+      "min_samples_leaf": [
+        2,
+        5
+      ]
+    },
+    "Random Forest": {
+      "n_estimators": [
+        50,
+        100
+      ],
+      "max_depth": [
+        4,
+        8,
+        null
+      ],
+      "min_samples_leaf": [
+        2,
+        5
+      ],
+      "max_features": [
+        1.0,
+        "sqrt"
+      ]
+    }
+  },
+  "best_params": {
+    "Mean baseline": {},
+    "Linear Regression": {},
+    "Decision Tree": {
+      "max_depth": 3,
+      "min_samples_leaf": 5,
+      "min_samples_split": 2
+    },
+    "Random Forest": {
+      "max_depth": 4,
+      "max_features": 1.0,
+      "min_samples_leaf": 2,
+      "n_estimators": 50
+    }
+  },
+  "selected_model": "Random Forest",
+  "selected_model_test_metrics": {
+    "test_mae": 32.150601198890506,
+    "test_mse": 2839.7183894301234,
+    "test_rmse": 53.289008148305065,
+    "test_r2": 0.22967280095749654,
+    "test_mape_pct": 30.449792072513652
+  },
+  "selected_model_cv_mae": 39.47203953446281,
+  "negative_test_predictions": {
+    "Mean baseline": 0,
+    "Linear Regression": 0,
+    "Decision Tree": 0,
+    "Random Forest": 0
+  },
+  "eda_facts": {
+    "loan_amount": {
+      "count": 592,
+      "mean": 146.41,
+      "median": 128.0,
+      "std": 85.59,
+      "min": 9.0,
+      "q1": 100.0,
+      "q3": 168.0,
+      "max": 700.0,
+      "skewness": 2.68,
+      "count_above_1_5_iqr": 39
+    },
+    "pearson_correlation_with_loan_amount": {
+      "ApplicantIncome": 0.571,
+      "CoapplicantIncome": 0.189,
+      "TotalIncome": 0.625,
+      "CoapplicantIncomeShare": 0.018,
+      "IncomePerDependentUnit": 0.44,
+      "DependentsNumeric": 0.164,
+      "Loan_Amount_Term": 0.039
+    },
+    "group_medians": {
+      "Education": {
+        "Graduate": {
+          "count": 465,
+          "median": 132.0,
+          "mean": 154.1
+        },
+        "Not Graduate": {
+          "count": 127,
+          "median": 115.0,
+          "mean": 118.4
+        }
+      },
+      "Property_Area": {
+        "Rural": {
+          "count": 173,
+          "median": 133.0,
+          "mean": 152.3
+        },
+        "Semiurban": {
+          "count": 228,
+          "median": 127.5,
+          "mean": 145.5
+        },
+        "Urban": {
+          "count": 191,
+          "median": 120.0,
+          "mean": 142.2
+        }
+      },
+      "Credit_History": {
+        "0": {
+          "count": 85,
+          "median": 125.0,
+          "mean": 146.7
+        },
+        "1": {
+          "count": 458,
+          "median": 128.0,
+          "mean": 144.8
+        },
+        "Missing": {
+          "count": 49,
+          "median": 130.0,
+          "mean": 161.1
+        }
+      },
+      "Dependents": {
+        "0": {
+          "count": 334,
+          "median": 120.0,
+          "mean": 135.9
+        },
+        "1": {
+          "count": 98,
+          "median": 139.0,
+          "mean": 158.6
+        },
+        "2": {
+          "count": 98,
+          "median": 133.0,
+          "mean": 150.2
+        },
+        "3+": {
+          "count": 49,
+          "median": 130.0,
+          "mean": 190.9
+        },
+        "Missing": {
+          "count": 13,
+          "median": 138.0,
+          "mean": 128.4
+        }
+      },
+      "Self_Employed": {
+        "Missing": {
+          "count": 31,
+          "median": 125.0,
+          "mean": 153.7
+        },
+        "No": {
+          "count": 482,
+          "median": 125.0,
+          "mean": 141.7
+        },
+        "Yes": {
+          "count": 79,
+          "median": 150.0,
+          "mean": 172.0
+        }
+      }
+    }
+  },
+  "teaching_experiments": {
+    "simple_linear_regression": {
+      "description": "LoanAmount = intercept + slope * TotalIncome, fitted on training rows only. Not part of model selection.",
+      "intercept": 88.27494556958439,
+      "slope": 0.008429847161535163,
+      "test_mae": 34.824380421769796,
+      "test_rmse": 56.40150566566762,
+      "test_r2": 0.13705850213803095
+    }
+  },
+  "plots": {
+    "histogram": "01_loan_amount_histogram.png",
+    "outliers": "02_outlier_boxplots.png",
+    "income_scatter": "03_total_income_vs_loan_amount.png",
+    "education": "04_loan_amount_by_education.png",
+    "property_area": "05_loan_amount_by_property_area.png",
+    "correlation": "06_correlation_heatmap.png",
+    "credit_history": "07_loan_amount_by_credit_history.png",
+    "dependents": "08_loan_amount_by_dependents.png",
+    "model_comparison": "09_model_comparison_test_error.png",
+    "train_vs_cv": "10_train_vs_cv_vs_test_mae.png",
+    "actual_vs_predicted": "11_actual_vs_predicted_selected_model.png",
+    "residuals": "12_residuals_selected_model.png",
+    "importance_forest": "13_feature_importance_random_forest.png",
+    "importance_tree": "14_feature_importance_decision_tree.png",
+    "linear_coefficients": "15_linear_regression_coefficients.png"
+  },
+  "package_versions": {
+    "python": "3.13.5",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "joblib": "1.6.0",
+    "streamlit": "1.68.0"
+  },
+  "reloaded_model_predictions_identical": true
+}
