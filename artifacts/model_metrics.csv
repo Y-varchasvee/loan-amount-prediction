@@ -1,0 +1,5 @@
+model,tuned_with_gridsearch,best_params,cv_mae_mean,cv_mae_std,cv_rmse_mean,cv_r2_mean,train_mae,train_r2,test_mae,test_mse,test_rmse,test_r2,test_mape_pct,mape_rows_used,negative_test_predictions,selected
+Mean baseline,False,{},58.779084,6.177925,89.808644,-0.012501,58.69999,0.0,45.801375,3897.666612,62.431295,-0.057316,48.031732,119,0,False
+Linear Regression,False,{},43.68945,3.184047,73.409779,0.304866,42.133697,0.445696,36.450249,3408.498483,58.382347,0.07538,35.353591,119,0,False
+Decision Tree,True,"{""max_depth"": 3, ""min_samples_leaf"": 5, ""min_samples_split"": 2}",42.321364,3.703367,70.306009,0.360774,35.809047,0.619057,33.452187,3190.582015,56.485237,0.134494,31.078719,119,0,False
+Random Forest,True,"{""max_depth"": 4, ""max_features"": 1.0, ""min_samples_leaf"": 2, ""n_estimators"": 50}",39.47204,3.00987,64.56779,0.439534,32.841715,0.698289,32.150601,2839.718389,53.289008,0.229673,30.449792,119,0,True
