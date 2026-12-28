@@ -1,0 +1,9 @@
+,ApplicantIncome,CoapplicantIncome,TotalIncome,CoapplicantIncomeShare,IncomePerDependentUnit,DependentsNumeric,Loan_Amount_Term,LoanAmount
+ApplicantIncome,1.0,-0.119,0.887,-0.306,0.636,0.147,-0.06,0.593
+CoapplicantIncome,-0.119,1.0,0.353,0.662,0.297,0.057,-0.074,0.183
+TotalIncome,0.887,0.353,1.0,0.02,0.739,0.165,-0.09,0.644
+CoapplicantIncomeShare,-0.306,0.662,0.02,1.0,0.043,-0.04,-0.003,-0.005
+IncomePerDependentUnit,0.636,0.297,0.739,0.043,1.0,-0.336,-0.023,0.467
+DependentsNumeric,0.147,0.057,0.165,-0.04,-0.336,1.0,-0.101,0.187
+Loan_Amount_Term,-0.06,-0.074,-0.09,-0.003,-0.023,-0.101,1.0,0.026
+LoanAmount,0.593,0.183,0.644,-0.005,0.467,0.187,0.026,1.0
